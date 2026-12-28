@@ -28,11 +28,8 @@ addSuiteIfConfigured(
     ['UMAMI_TEST_SERVER', 'UMAMI_TEST_USER', 'UMAMI_TEST_PASSWORD', 'UMAMI_TEST_SITE_DOMAIN'],
     'tests/1_sinon_hosted_umami.test.js'
 );
-addSuiteIfConfigured(
-    'Umami Cloud',
-    ['UMAMI_TEST_CLOUD_API_KEY', 'UMAMI_TEST_CLOUD_SITE_DOMAIN'],
-    'tests/2_sinon_cloud_umami.test.js'
-);
+skippedSuites.push('Umami Cloud');
+console.log('::notice title=Umami Cloud tests skipped::Cloud integration tests are disabled in CI because API keys require a paid subscription.');
 addSuiteIfConfigured(
     'Manual hosted Umami',
     ['UMAMI_SERVER', 'UMAMI_PASSWORD', 'UMAMI_SITE_DOMAIN'],
